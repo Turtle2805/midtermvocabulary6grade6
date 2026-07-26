@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài Kiểm Tra Tiếng Anh - Ms Lê Hằng English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <style>
+    /* ==================== BASE & ANIMATED BACKGROUND ==================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', 'Quicksand', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #8854c0, #fdcb6e, #00c9a7, #e84393);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      position: relative;
+      overflow-x: hidden;
+      padding: 20px 10px;
+      color: #2d3436;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .bg-patterns {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath fill='%23ffffff' fill-opacity='0.18' d='M20 10 L25 22 L38 22 L27 30 L31 42 L20 34 L9 42 L13 30 L2 22 L15 22 Z M80 70 C85 65 95 65 100 70 C105 75 105 85 100 90 C95 95 85 95 80 90 C75 85 75 75 80 70 Z M90 20 Q100 10 110 20 T110 40 T90 20 Z M20 80 Q30 70 40 80 T40 100 T20 80 Z'/%3E%3C/svg%3E");
+      animation: floatPatterns 20s linear infinite;
+    }
+
+    @keyframes floatPatterns {
+      0% { background-position: 0 0; }
+      100% { background-position: 100px 200px; }
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==================== HEADER & ANNOUNCEMENT ==================== */
+    header {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(10px);
+      padding: 16px 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      margin-bottom: 20px;
+      border: 3px solid #fff;
+    }
+
+    .teacher-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #8854c0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .important-notice {
+      background: #fff3cd;
+      border: 2px dashed #ffc107;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      color: #856404;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .important-notice strong {
+      color: #d63031;
+      display: block;
+      text-align: center;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    /* ==================== SECTION TITLE ==================== */
+    .section-header {
+      background: #8854c0;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 16px;
+      margin: 25px 0 15px 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: 0 4px 15px rgba(136, 84, 192, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reading-passage {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #334155;
+    }
+
+    /* ==================== CARDS & QUESTIONS ==================== */
+    .question-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      border: 4px solid #fff;
+      transition: transform 0.2s ease;
+    }
+
+    .q-number {
+      display: inline-block;
+      background: #8854c0;
+      color: #fff;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #2d3436;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    /* ==================== OPTIONS & BUTTONS ==================== */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-option {
+      background: #f1f2f6;
+      border: none;
+      border-bottom: 5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2d3436;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .btn-option:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #e2e8f0;
+    }
+
+    .btn-option:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-option.correct {
+      background: #00d26a !important;
+      color: #fff !important;
+      border-bottom: 5px solid #00a352 !important;
+    }
+
+    .btn-option.wrong {
+      background: #ff4757 !important;
+      color: #fff !important;
+      border-bottom: 5px solid #d63031 !important;
+    }
+
+    .btn-option:disabled {
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    .shake {
+      animation: shakeAnim 0.4s ease-in-out;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    /* ==================== EXPLANATION BOX ==================== */
+    .explanation-box {
+      display: none;
+      margin-top: 18px;
+      background: #eef2ff;
+      border: 2px solid #818cf8;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #1e1b4b;
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .explanation-title {
+      font-weight: 800;
+      color: #4338ca;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .exp-part {
+      margin-bottom: 6px;
+    }
+
+    /* ==================== SUBMIT & RESULT MODAL ==================== */
+    .submit-container {
+      text-align: center;
+      margin: 30px 0 50px 0;
+    }
+
+    .btn-submit {
+      background: #00c9a7;
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 900;
+      padding: 16px 48px;
+      border: none;
+      border-bottom: 6px solid #00967d;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      transition: all 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      transform: scale(1.05);
+      background: #00dbb7;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 30px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .score-badge {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #8854c0;
+      margin: 10px 0;
+    }
+
+    .teacher-feedback {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 15px 0;
+      font-size: 1rem;
+      color: #334155;
+      line-height: 1.5;
+      border-left: 5px solid #8854c0;
+    }
+
+    .btn-close {
+      background: #8854c0;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-patterns"></div>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="teacher-title">Giáo viên tạo: Ms Lê Hằng English</div>
+      <div class="important-notice">
+        <strong>⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</strong>
+        Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+        Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+        <em>* Kéo tới đâu, làm tới đó! *</em>
+      </div>
+    </header>
+
+    <!-- CONTAINER HIỂN THỊ BÀI THI -->
+    <div id="quiz-container"></div>
+
+    <!-- NÚT NỘP BÀI -->
+    <div class="submit-container">
+      <button class="btn-submit" onclick="submitQuiz()">NỘP BÀI THI 🚀</button>
+    </div>
+  </div>
+
+  <!-- MODAL KẾT QUẢ -->
+  <div class="modal-overlay" id="resultModal">
+    <div class="modal-card">
+      <h2>🎉 KẾT QUẢ BÀI THI 🎉</h2>
+      <div class="score-badge" id="scoreDisplay">0 / 0</div>
+      <div class="teacher-feedback" id="feedbackText"></div>
+      <button class="btn-close" onclick="closeModal()">Đóng & Xem lại bài</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== WEB AUDIO API ==================== */
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'correct') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.3);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3);
+      } else {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(130, audioCtx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+      }
+    }
+
+    /* ==================== TOÀN BỘ DỮ LIỆU BÀI TẬP ==================== */
+    const rawData = [
+      // EX2
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_1",
+        question: "1. Minh __________ (go) to English club every day.",
+        options: [
+          { label: "A", text: "A. goes" },
+          { label: "B", text: "B. is going" },
+          { label: "C", text: "C. go" },
+          { label: "D", text: "D. went" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. goes (động từ thì Hiện tại đơn, chủ ngữ số ít)</div>
+          <div class="exp-part">• B. is going (thì Hiện tại tiếp diễn)</div>
+          <div class="exp-part">• C. go (thì Hiện tại đơn, chủ ngữ số nhiều)</div>
+          <div class="exp-part">• D. went (thì Quá khứ đơn)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Minh đến câu lạc bộ Tiếng Anh mỗi ngày."</div>
+          <div class="exp-part"><b>3. Tại sao chọn A?</b> Dấu hiệu "every day" (mỗi ngày) diễn tả thói quen lặp đi lặp lại -> Dùng thì Hiện tại đơn. Chủ ngữ "Minh" là ngôi thứ 3 số ít nên động từ "go" thêm "-es" thành "goes".</div>
+          <div class="exp-part"><b>4. Loại trừ:</b> B sai thì; C sai dạng chia theo chủ ngữ số ít; D sai thì quá khứ.</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_2",
+        question: "2. She usually (study)__________ , but today she __________ (not study).",
+        options: [
+          { label: "A", text: "A. studies / isn't studying" },
+          { label: "B", text: "B. is studying / doesn't study" },
+          { label: "C", text: "C. studies / doesn't study" },
+          { label: "D", text: "D. study / isn't studying" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. studies / isn't studying (Hiện tại đơn / Hiện tại tiếp diễn)</div>
+          <div class="exp-part">• B. is studying / doesn't study (Sắp xếp ngược thì)</div>
+          <div class="exp-part">• C. studies / doesn't study (Cả 2 vế Hiện tại đơn)</div>
+          <div class="exp-part">• D. study / isn't studying (Chủ ngữ She đi với study nguyên thể là sai)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Cô ấy thường hay học bài, nhưng hôm nay cô ấy không học."</div>
+          <div class="exp-part"><b>3. Tại sao chọn A?</b> Vế 1 có "usually" (thường xuyên) chỉ thói quen -> Hiện tại đơn (studies). Vế 2 có "today" chỉ sự việc diễn ra tạm thời khác ngày thường -> Hiện tại tiếp diễn (isn't studying).</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_3",
+        question: "3. An usually __________ (eat) breakfast at 7.45 AM.",
+        options: [
+          { label: "A", text: "A. is eating" },
+          { label: "B", text: "B. eats" },
+          { label: "C", text: "C. eat" },
+          { label: "D", text: "D. ate" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. is eating (thì Hiện tại tiếp diễn)</div>
+          <div class="exp-part">• B. eats (thì Hiện tại đơn, chia ngôi số ít)</div>
+          <div class="exp-part">• C. eat (động từ nguyên thể)</div>
+          <div class="exp-part">• D. ate (thì Quá khứ đơn)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "An thường ăn sáng lúc 7 giờ 45 phút sáng."</div>
+          <div class="exp-part"><b>3. Tại sao chọn B?</b> Trạng từ "usually" chỉ thói quen hàng ngày -> Dùng Hiện tại đơn. Chủ ngữ "An" (số ít) -> eats.</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_4",
+        question: "4. Look! It __________ (rain) outside.",
+        options: [
+          { label: "A", text: "A. rains" },
+          { label: "B", text: "B. is raining" },
+          { label: "C", text: "C. rain" },
+          { label: "D", text: "D. was raining" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. rains (Hiện tại đơn)</div>
+          <div class="exp-part">• B. is raining (Hiện tại tiếp diễn)</div>
+          <div class="exp-part">• C. rain (Nguyên thể)</div>
+          <div class="exp-part">• D. was raining (Quá khứ tiếp diễn)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Nhìn kìa! Trời đang mưa ở bên ngoài đấy."</div>
+          <div class="exp-part"><b>3. Tại sao chọn B?</b> Có từ gây chú ý "Look!" (Nhìn kìa!) đứng đầu câu -> Hành động đang xảy ra ngay lúc nói -> Dùng Hiện tại tiếp diễn (is raining).</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_5",
+        question: "5. Don’t worry, I __________ (help) you with your project.",
+        options: [
+          { label: "A", text: "A. will help" },
+          { label: "B", text: "B. am helping" },
+          { label: "C", text: "C. helped" },
+          { label: "D", text: "D. help" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. will help (Tương lai đơn)</div>
+          <div class="exp-part">• B. am helping (Hiện tại tiếp diễn)</div>
+          <div class="exp-part">• C. helped (Quá khứ đơn)</div>
+          <div class="exp-part">• D. help (Hiện tại đơn)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Đừng lo lắng, tớ sẽ giúp cậu làm dự án này."</div>
+          <div class="exp-part"><b>3. Tại sao chọn A?</b> Lời hứa hoặc quyết định đưa ra ngay tại thời điểm nói -> Sử dụng thì Tương lai đơn "will + V".</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_6",
+        question: "6. I can’t talk to you at the moment, I __________ (do) my homework.",
+        options: [
+          { label: "A", text: "A. do" },
+          { label: "B", text: "B. am doing" },
+          { label: "C", text: "C. did" },
+          { label: "D", text: "D. will do" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. do (Hiện tại đơn)</div>
+          <div class="exp-part">• B. am doing (Hiện tại tiếp diễn)</div>
+          <div class="exp-part">• C. did (Quá khứ đơn)</div>
+          <div class="exp-part">• D. will do (Tương lai đơn)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Bây giờ tớ không thể nói chuyện với cậu được, tớ đang làm bài tập về nhà."</div>
+          <div class="exp-part"><b>3. Tại sao chọn B?</b> Dấu hiệu "at the moment" (ngay lúc này) -> Hành động đang xảy ra -> Chia Hiện tại tiếp diễn (am doing).</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_7",
+        question: "7. She __________ (not go) to the gym regularly.",
+        options: [
+          { label: "A", text: "A. isn't going" },
+          { label: "B", text: "B. doesn't go" },
+          { label: "C", text: "C. don't go" },
+          { label: "D", text: "D. didn't went" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. isn't going (Hiện tại tiếp diễn)</div>
+          <div class="exp-part">• B. doesn't go (Hiện tại đơn phủ định, chia She)</div>
+          <div class="exp-part">• C. don't go (Dùng cho I/You/We/They)</div>
+          <div class="exp-part">• D. didn't went (Sai ngữ pháp nghiêm trọng)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Cô ấy không đi tập thể hình thường xuyên."</div>
+          <div class="exp-part"><b>3. Tại sao chọn B?</b> Từ "regularly" (thường xuyên) chỉ thói quen -> Hiện tại đơn. Chủ ngữ "She" mượn trợ động từ "doesn't" + V nguyên thể (go).</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_8",
+        question: "8. The sun __________ (not rise) in the west.",
+        options: [
+          { label: "A", text: "A. doesn't rise" },
+          { label: "B", text: "B. don't rise" },
+          { label: "C", text: "C. isn't rising" },
+          { label: "D", text: "D. won't rise" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. doesn't rise (Hiện tại đơn, số ít)</div>
+          <div class="exp-part">• B. don't rise (Hiện tại đơn, số nhiều)</div>
+          <div class="exp-part">• C. isn't rising (Hiện tại tiếp diễn)</div>
+          <div class="exp-part">• D. won't rise (Tương lai đơn)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Mặt trời không mọc ở phía Tây."</div>
+          <div class="exp-part"><b>3. Tại sao chọn A?</b> Sự thật hiển nhiên/chân lý luôn luôn đúng -> Dùng thì Hiện tại đơn. "The sun" là danh từ số ít nên mượn "doesn't".</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_9",
+        question: "9. I __________ (not play) video games at the moment.",
+        options: [
+          { label: "A", text: "A. don't play" },
+          { label: "B", text: "B. am not playing" },
+          { label: "C", text: "C. isn't playing" },
+          { label: "D", text: "D. haven't played" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. don't play (Hiện tại đơn)</div>
+          <div class="exp-part">• B. am not playing (Hiện tại tiếp diễn chủ ngữ I)</div>
+          <div class="exp-part">• C. isn't playing (Dùng cho He/She/It)</div>
+          <div class="exp-part">• D. haven't played (Hiện tại hoàn thành)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Bây giờ tớ không đang chơi trò chơi điện tử."</div>
+          <div class="exp-part"><b>3. Tại sao chọn B?</b> Cụm "at the moment" -> Thì Hiện tại tiếp diễn. Cấu trúc phủ định với I: "I am not + V-ing".</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_10",
+        question: "10. She __________ (read) a book every night.",
+        options: [
+          { label: "A", text: "A. reads" },
+          { label: "B", text: "B. is reading" },
+          { label: "C", text: "C. read" },
+          { label: "D", text: "D. was reading" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. reads (Hiện tại đơn số ít)</div>
+          <div class="exp-part">• B. is reading (Hiện tại tiếp diễn)</div>
+          <div class="exp-part">• C. read (Nguyên thể / Quá khứ)</div>
+          <div class="exp-part">• D. was reading (Quá khứ tiếp diễn)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Cô ấy đọc một cuốn sách mỗi tối."</div>
+          <div class="exp-part"><b>3. Tại sao chọn A?</b> "every night" (mỗi tối) là thói quen lặp lại -> Thì Hiện tại đơn. Chủ ngữ "She" -> reads.</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_11",
+        question: "11. I __________ (study) for my exams at the moment.",
+        options: [
+          { label: "A", text: "A. study" },
+          { label: "B", text: "B. am studying" },
+          { label: "C", text: "C. studied" },
+          { label: "D", text: "D. is studying" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. study (Hiện tại đơn)</div>
+          <div class="exp-part">• B. am studying (Hiện tại tiếp diễn cho I)</div>
+          <div class="exp-part">• C. studied (Quá khứ đơn)</div>
+          <div class="exp-part">• D. is studying (Hiện tại tiếp diễn cho He/She/It)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Bây giờ tớ đang ôn tập cho các kỳ thi của mình."</div>
+          <div class="exp-part"><b>3. Tại sao chọn B?</b> Dấu hiệu "at the moment" -> Hiện tại tiếp diễn: I + am + V-ing.</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_12",
+        question: "12. My sister __________ (work) as a teacher in a school.",
+        options: [
+          { label: "A", text: "A. is working" },
+          { label: "B", text: "B. works" },
+          { label: "C", text: "C. work" },
+          { label: "D", text: "D. worked" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. is working (Hiện tại tiếp diễn - công việc tạm thời)</div>
+          <div class="exp-part">• B. works (Hiện tại đơn - nghề nghiệp lâu dài)</div>
+          <div class="exp-part">• C. work (Nguyên thể)</div>
+          <div class="exp-part">• D. worked (Quá khứ đơn)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Chị gái tớ làm giáo viên ở một trường học."</div>
+          <div class="exp-part"><b>3. Tại sao chọn B?</b> Nói về nghề nghiệp, công việc ổn định lâu dài -> Dùng thì Hiện tại đơn. "My sister" là số ít -> works.</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_13",
+        question: "13. He __________ (not play) chess every weekend.",
+        options: [
+          { label: "A", text: "A. doesn't play" },
+          { label: "B", text: "B. don't play" },
+          { label: "C", text: "C. isn't playing" },
+          { label: "D", text: "D. didn't play" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. doesn't play (Hiện tại đơn số ít)</div>
+          <div class="exp-part">• B. don't play (Hiện tại đơn số nhiều)</div>
+          <div class="exp-part">• C. isn't playing (Hiện tại tiếp diễn)</div>
+          <div class="exp-part">• D. didn't play (Quá khứ đơn)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Cậu ấy không chơi cờ vua vào mỗi cuối tuần."</div>
+          <div class="exp-part"><b>3. Tại sao chọn A?</b> "every weekend" (mỗi cuối tuần) -> Hiện tại đơn. Chủ ngữ "He" dùng "doesn't + V".</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_14",
+        question: "14. __________ the sun (rise) __________ in the east?",
+        options: [
+          { label: "A", text: "A. Does - rise" },
+          { label: "B", text: "B. Is - rising" },
+          { label: "C", text: "C. Do - rise" },
+          { label: "D", text: "D. Did - rise" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. Does - rise (Hiện tại đơn nghi vấn số ít)</div>
+          <div class="exp-part">• B. Is - rising (Hiện tại tiếp diễn)</div>
+          <div class="exp-part">• C. Do - rise (Hiện tại đơn số nhiều)</div>
+          <div class="exp-part">• D. Did - rise (Quá khứ đơn)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Mặt trời có mọc ở hướng Đông không?"</div>
+          <div class="exp-part"><b>3. Tại sao chọn A?</b> Đây là câu hỏi về một sự thật hiển nhiên -> Hiện tại đơn. "The sun" số ít nên dùng trợ động từ "Does".</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_15",
+        question: "15. Where __________ he usually (go) __________ on weekdays?",
+        options: [
+          { label: "A", text: "A. does - go" },
+          { label: "B", text: "B. do - go" },
+          { label: "C", text: "C. is - going" },
+          { label: "D", text: "D. did - go" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. does - go (Hiện tại đơn với He)</div>
+          <div class="exp-part">• B. do - go (Hiện tại đơn với They/We)</div>
+          <div class="exp-part">• C. is - going (Hiện tại tiếp diễn)</div>
+          <div class="exp-part">• D. did - go (Quá khứ)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Cậu ấy thường đi đâu vào các ngày trong tuần?"</div>
+          <div class="exp-part"><b>3. Tại sao chọn A?</b> Có "usually" -> Hiện tại đơn. Cấu trúc câu hỏi: Wh-word + does + he + V-nguyên thể?</div>
+        `
+      },
+      {
+        section: "EX2. Put the verbs in the correct tense.",
+        id: "ex2_16",
+        question: "16. What __________ they (watch) __________ at the cinema right now?",
+        options: [
+          { label: "A", text: "A. are - watching" },
+          { label: "B", text: "B. do - watch" },
+          { label: "C", text: "C. did - watch" },
+          { label: "D", text: "D. is - watching" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích 4 đáp án:</b></div>
+          <div class="exp-part">• A. are - watching (Hiện tại tiếp diễn cho They)</div>
+          <div class="exp-part">• B. do - watch (Hiện tại đơn)</div>
+          <div class="exp-part">• C. did - watch (Quá khứ đơn)</div>
+          <div class="exp-part">• D. is - watching (Dùng cho He/She/It)</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Họ đang xem gì ở rạp chiếu phim ngay lúc này thế?"</div>
+          <div class="exp-part"><b>3. Tại sao chọn A?</b> Dấu hiệu "right now" (ngay bây giờ) -> Hiện tại tiếp diễn. Chủ ngữ "they" đi với to be "are".</div>
+        `
+      },
+
+      // EX3
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_1",
+        question: "1. My kids spend hours chatting ______ the phone ______ their friends.",
+        options: [
+          { label: "A", text: "A. at - with" },
+          { label: "B", text: "B. on - to" },
+          { label: "C", text: "C. to - with" },
+          { label: "D", text: "D. in - about" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Dịch câu:</b> "Mấy đứa con của tớ dành hàng giờ tán chuyện trên điện thoại với bạn bè."</div>
+          <div class="exp-part"><b>2. Cấu trúc giới từ cố định:</b></div>
+          <div class="exp-part">• Nói chuyện qua điện thoại: <b>on the phone</b>.</div>
+          <div class="exp-part">• Tán chuyện với ai: <b>chat to/with someone</b>. Ở đây cụm "on - to" là cặp chuẩn xác nhất theo đáp án B.</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_2",
+        question: "2. Could you turn the television ______? I want to watch the news.",
+        options: [
+          { label: "A", text: "A. on" },
+          { label: "B", text: "B. off" },
+          { label: "C", text: "C. down" },
+          { label: "D", text: "D. up" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích Cụm động từ (Phrasal Verbs):</b></div>
+          <div class="exp-part">• A. turn on: bật (thiết bị điện)</div>
+          <div class="exp-part">• B. turn off: tắt</div>
+          <div class="exp-part">• C. turn down: vặn nhỏ âm lượng</div>
+          <div class="exp-part">• D. turn up: vặn to âm lượng</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Cậu bật tivi lên giúp tớ được không? Tớ muốn xem tin tức." -> Vế sau "want to watch" nên phải "bật tivi" (turn on).</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_3",
+        question: "3. My best friend ______ a round face and big eyes.",
+        options: [
+          { label: "A", text: "A. have" },
+          { label: "B", text: "B. has" },
+          { label: "C", text: "C. is" },
+          { label: "D", text: "D. gets" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Dịch câu:</b> "Bạn thân của tớ có một khuôn mặt tròn và đôi mắt to."</div>
+          <div class="exp-part"><b>2. Ngữ pháp:</b> Mô tả đặc điểm ngoại hình ai đó "có cái gì": dùng động từ <b>have/has</b>. Chủ ngữ "My best friend" là số ít -> chọn <b>has</b>.</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_4",
+        question: "4. My brother is really ______. He always does his homework.",
+        options: [
+          { label: "A", text: "A. hard-working" },
+          { label: "B", text: "B. serious" },
+          { label: "C", text: "C. confident" },
+          { label: "D", text: "D. patient" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Dịch nghĩa 4 từ vựng:</b></div>
+          <div class="exp-part">• A. hard-working (adj): chăm chỉ</div>
+          <div class="exp-part">• B. serious (adj): nghiêm túc, nghiêm trọng</div>
+          <div class="exp-part">• C. confident (adj): tự tin</div>
+          <div class="exp-part">• D. patient (adj): kiên nhẫn</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Anh trai tớ rất chăm chỉ. Anh ấy luôn luôn làm bài tập về nhà." -> Chọn A phù hợp nhất.</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_5",
+        question: "5. When eating, most Vietnamese people hold chopsticks in their right ______.",
+        options: [
+          { label: "A", text: "A. arm" },
+          { label: "B", text: "B. leg" },
+          { label: "C", text: "C. finger" },
+          { label: "D", text: "D. hand" }
+        ],
+        correct: "D",
+        explanation: `
+          <div class="exp-part"><b>1. Dịch nghĩa từ vựng:</b></div>
+          <div class="exp-part">• A. arm: cánh tay</div>
+          <div class="exp-part">• B. leg: cái chân</div>
+          <div class="exp-part">• C. finger: ngón tay</div>
+          <div class="exp-part">• D. hand: bàn tay</div>
+          <div class="exp-part"><b>2. Dịch toàn câu:</b> "Khi ăn, hầu hết người Việt Nam cầm đũa bằng <b>bàn tay phải</b> (right hand)."</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_6",
+        question: "6. Don’t stand ________ the TV I’m trying to watch this programme.",
+        options: [
+          { label: "A", text: "A. behind" },
+          { label: "B", text: "B. next to" },
+          { label: "C", text: "C. under" },
+          { label: "D", text: "D. in front of" }
+        ],
+        correct: "D",
+        explanation: `
+          <div class="exp-part"><b>1. Dịch giới từ chỉ vị trí:</b></div>
+          <div class="exp-part">• A. behind: phía sau</div>
+          <div class="exp-part">• B. next to: bên cạnh</div>
+          <div class="exp-part">• C. under: ở dưới</div>
+          <div class="exp-part">• D. in front of: phía trước</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Đừng đứng <b>phía trước</b> tivi, tớ đang cố xem chương trình này mà!" -> Đứng trước tivi sẽ che mất màn hình.</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_7",
+        question: "7. Many people live _____ mountainous areas.",
+        options: [
+          { label: "A", text: "A. in" },
+          { label: "B", text: "B. on" },
+          { label: "C", text: "C. at" },
+          { label: "D", text: "D. of" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Quy tắc giới từ chỉ nơi chốn:</b></div>
+          <div class="exp-part">Dùng giới từ <b>in</b> cho các khu vực, vùng miền (vùng núi, thành phố, quốc gia): <b>in mountainous areas</b> (ở khu vực miền núi).</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Nhiều người sống ở các khu vực miền núi."</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_8",
+        question: "8. Your cupboard is too old. Let's _____ a new one.",
+        options: [
+          { label: "A", text: "A. buy" },
+          { label: "B", text: "B. bought" },
+          { label: "C", text: "C. buying" },
+          { label: "D", text: "D. to buy" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Cấu trúc gợi ý:</b> <b>Let's + V (động từ nguyên thể không to)</b>: Chúng ta hãy làm gì đó đi.</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Tủ của cậu cũ quá rồi. Chúng ta hãy mua cái mới đi." -> Sau Let's phải dùng "buy".</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_9",
+        question: "9. You should never stand ________ a tree when it is raining.",
+        options: [
+          { label: "A", text: "A. at" },
+          { label: "B", text: "B. under" },
+          { label: "C", text: "C. between" },
+          { label: "D", text: "D. on" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Dịch giới từ:</b></div>
+          <div class="exp-part">• A. at: tại / B. under: dưới / C. between: ở giữa / D. on: trên</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Bạn không bao giờ nên đứng <b>dưới</b> (under) một cái cây khi trời đang mưa (tránh sét đánh)."</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_10",
+        question: "10. Students live and study in a ____________ school. They only go home at weekends.",
+        options: [
+          { label: "A", text: "A. boarding" },
+          { label: "B", text: "B. international" },
+          { label: "C", text: "C. creative" },
+          { label: "D", text: "D. small" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Dịch từ vựng:</b></div>
+          <div class="exp-part">• A. boarding school (n): trường nội trú (ăn ở lại trường)</div>
+          <div class="exp-part">• B. international school (n): trường quốc tế</div>
+          <div class="exp-part">• C. creative: sáng tạo</div>
+          <div class="exp-part">• D. small: nhỏ</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Học sinh sống và học tập tại một <b>trường nội trú</b>. Họ chỉ về nhà vào cuối tuần."</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_11",
+        question: "11. ________ does Mai usually cook dinner? – At five pm.",
+        options: [
+          { label: "A", text: "A. What" },
+          { label: "B", text: "B. When" },
+          { label: "C", text: "C. What time" },
+          { label: "D", text: "D. Why" }
+        ],
+        correct: "C",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích từ hỏi:</b> Câu trả lời là "At five pm" (Lúc 5 giờ chiều - mốc giờ cụ thể).</div>
+          <div class="exp-part">• Hỏi giờ cụ thể dùng: <b>What time</b>.</div>
+          <div class="exp-part">• When hỏi thời gian chung chung hơn.</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Mai thường nấu ăn tối lúc mấy giờ? - Lúc 5 giờ chiều."</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_12",
+        question: "12. They are healthy because they _______ every day.",
+        options: [
+          { label: "A", text: "A. play chess" },
+          { label: "B", text: "B. do judo" },
+          { label: "C", text: "C. study vocabulary" },
+          { label: "D", text: "D. play music" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Dịch nghĩa cụm từ:</b></div>
+          <div class="exp-part">• A. play chess: chơi cờ / B. do judo: tập võ judo / C. study vocabulary: học từ vựng / D. play music: chơi nhạc</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Họ rất khỏe mạnh bởi vì họ <b>tập võ judo</b> mỗi ngày." (Tập thể thao mang lại sự khỏe mạnh).</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_13",
+        question: "13. Do you keep quiet when your teacher is talking? - ___________.",
+        options: [
+          { label: "A", text: "A. Yes, I do" },
+          { label: "B", text: "B. Yes, we do" },
+          { label: "C", text: "C. Yes, I am" },
+          { label: "D", text: "D. A & B are correct" }
+        ],
+        correct: "D",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích câu hỏi:</b> Câu hỏi bắt đầu bằng "Do you...?" (Ngôi "you" có thể là "bạn" số ít hoặc "các bạn" số nhiều).</div>
+          <div class="exp-part">• Nếu you = bạn -> Trả lời: Yes, I do.</div>
+          <div class="exp-part">• Nếu you = các bạn -> Trả lời: Yes, we do.</div>
+          <div class="exp-part"><b>2. Kết luận:</b> Cả A và B đều đúng -> Chọn D.</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_14",
+        question: "14. Mr Ha _____ in a small house in the city.",
+        options: [
+          { label: "A", text: "A. live" },
+          { label: "B", text: "B. lives" },
+          { label: "C", text: "C. don’t live" },
+          { label: "D", text: "D. a & c are correct" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Ngữ pháp:</b> "Mr Ha" là chủ ngữ số ít (ngôi thứ 3 số ít).</div>
+          <div class="exp-part">• Khẳng định: động từ chia <b>lives</b>.</div>
+          <div class="exp-part">• Phủ định phải là <i>doesn't live</i> (C dùng <i>don't</i> là sai).</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Thầy Hà sống trong một ngôi nhà nhỏ ở thành phố."</div>
+        `
+      },
+      {
+        section: "EX3. Choose the best answer.",
+        id: "ex3_15",
+        question: "15. ______________ you usually (write) ______________ to your pen pal?",
+        options: [
+          { label: "A", text: "A. Do - write" },
+          { label: "B", text: "B. Does - write" },
+          { label: "C", text: "C. Are - write" },
+          { label: "D", text: "D. Do - writes" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích câu hỏi:</b> Dấu hiệu "usually" -> Thì Hiện tại đơn dạng nghi vấn.</div>
+          <div class="exp-part">Cấu trúc: <b>Do + You + V (nguyên thể)?</b></div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Bạn có thường xuyên viết thư cho bạn qua thư của mình không?" -> Chọn A (Do - write).</div>
+        `
+      },
+
+      // EX4
+      {
+        section: "Ex 4. Choose the word which best fits each gap.",
+        passage: "My dream school is a quiet school (1) _____ we have just two or three hours a day, in the morning. Then, in the afternoon, we can do many (2) ______ like singing, dancing, playing soccer, basketball, rugby. We won’t have tests and mark either. The teachers will not (3) ____ homework, so we can do whatever we want after school. In my dream school, we can also choose the (4) ____ we want: for example, you’re not going to learn mathematics or physics if you hate (5)____. So it’s a free school where you can learn with calm and serenity and you can make (6) ____ friends during afternoon activities!",
+        id: "ex4_1",
+        question: "Chỗ trống số (1): My dream school is a quiet school (1) _____ we have just two or three hours a day...",
+        options: [
+          { label: "A", text: "A. what" },
+          { label: "B", text: "B. where" },
+          { label: "C", text: "C. when" },
+          { label: "D", text: "D. how" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Ngữ pháp Trạng từ quan hệ:</b> Danh từ phía trước là "a quiet school" (một ngôi trường yên tĩnh - danh từ chỉ nơi chốn).</div>
+          <div class="exp-part">• Dùng trạng từ quan hệ <b>where</b> để thay thế cho nơi chốn.</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Ngôi trường mơ ước của tớ là một ngôi trường yên tĩnh, nơi mà chúng tớ chỉ học 2 hoặc 3 giờ một ngày..."</div>
+        `
+      },
+      {
+        section: "Ex 4. Choose the word which best fits each gap.",
+        id: "ex4_2",
+        question: "Chỗ trống số (2): Then, in the afternoon, we can do many (2) ______ like singing, dancing...",
+        options: [
+          { label: "A", text: "A. subjects" },
+          { label: "B", text: "B. actions" },
+          { label: "C", text: "C. activities" },
+          { label: "D", text: "D. acts" }
+        ],
+        correct: "C",
+        explanation: `
+          <div class="exp-part"><b>1. Dịch nghĩa 4 từ:</b></div>
+          <div class="exp-part">• A. subjects: các môn học / B. actions: hành động / C. activities: các hoạt động / D. acts: hành vi</div>
+          <div class="exp-part"><b>2. Ngữ cảnh:</b> Đằng sau liệt kê "hát, múa, đá bóng..." -> Đây là các hoạt động ngoại khóa. Cụm từ: <b>do activities</b> (tham gia các hoạt động).</div>
+        `
+      },
+      {
+        section: "Ex 4. Choose the word which best fits each gap.",
+        id: "ex4_3",
+        question: "Chỗ trống số (3): The teachers will not (3) ____ homework, so we can do whatever we want...",
+        options: [
+          { label: "A", text: "A. give" },
+          { label: "B", text: "B. take" },
+          { label: "C", text: "C. do" },
+          { label: "D", text: "D. get" }
+        ],
+        correct: "A",
+        explanation: `
+          <div class="exp-part"><b>1. Kết hợp từ (Collocation):</b></div>
+          <div class="exp-part">• Giáo viên giao bài tập về nhà: <b>give homework</b>.</div>
+          <div class="exp-part">• Học sinh làm bài tập: <i>do homework</i>.</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Thầy cô sẽ không giao bài tập về nhà, nên chúng tớ có thể làm bất cứ điều gì mình thích sau giờ học."</div>
+        `
+      },
+      {
+        section: "Ex 4. Choose the word which best fits each gap.",
+        id: "ex4_4",
+        question: "Chỗ trống số (4): In my dream school, we can also choose the (4) ____ we want: for example, mathematics...",
+        options: [
+          { label: "A", text: "A. class" },
+          { label: "B", text: "B. classrooms" },
+          { label: "C", text: "C. classmates" },
+          { label: "D", text: "D. classes" }
+        ],
+        correct: "D",
+        explanation: `
+          <div class="exp-part"><b>1. Dịch nghĩa:</b></div>
+          <div class="exp-part">• classes (n): các lớp học / môn học. Ví dụ đằng sau nói về "toán, vật lý" (các tiết học / lớp học). Dùng dạng số nhiều <b>classes</b>.</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "Ở ngôi trường mơ ước, chúng tớ còn có thể chọn các lớp học/môn học mà mình muốn..."</div>
+        `
+      },
+      {
+        section: "Ex 4. Choose the word which best fits each gap.",
+        id: "ex4_5",
+        question: "Chỗ trống số (5): ...you’re not going to learn mathematics or physics if you hate (5)____.",
+        options: [
+          { label: "A", text: "A. it" },
+          { label: "B", text: "B. them" },
+          { label: "C", text: "C. her" },
+          { label: "D", text: "D. him" }
+        ],
+        correct: "B",
+        explanation: `
+          <div class="exp-part"><b>1. Ngữ pháp Đại từ thay thế:</b> Danh từ phía trước là 2 môn học "mathematics or physics" (số nhiều / hai đối tượng).</div>
+          <div class="exp-part">• Thay thế cho danh từ số nhiều đóng vai trò tân ngữ dùng <b>them</b> (chúng/những môn đó).</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "...bạn sẽ không phải học toán hay vật lý nếu bạn ghét <b>chúng</b>."</div>
+        `
+      },
+      {
+        section: "Ex 4. Choose the word which best fits each gap.",
+        id: "ex4_6",
+        question: "Chỗ trống số (6): ...and you can make (6) ____ friends during afternoon activities!",
+        options: [
+          { label: "A", text: "A. much" },
+          { label: "B", text: "B. few" },
+          { label: "C", text: "C. any" },
+          { label: "D", text: "D. lots of" }
+        ],
+        correct: "D",
+        explanation: `
+          <div class="exp-part"><b>1. Phân tích Lượng từ:</b> Danh từ "friends" là danh từ đếm được số nhiều.</div>
+          <div class="exp-part">• A. much: dùng cho danh từ KHÔNG đếm được (Loại)</div>
+          <div class="exp-part">• B. few: rất ít (mang nghĩa tiêu cực - Loại)</div>
+          <div class="exp-part">• D. lots of: nhiều (đi được với danh từ đếm được số nhiều trong câu khẳng định -> Đúng).</div>
+          <div class="exp-part"><b>2. Dịch câu:</b> "...và bạn có thể kết giao <b>nhiều</b> bạn bè trong suốt các hoạt động buổi chiều!"</div>
+        `
+      }
+    ];
+
+    let processedQuestions = [];
+
+    // Thuật toán Shuffle
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Khởi tạo bài thi
+    function initQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      let currentSection = "";
+      let globalIndex = 1;
+
+      processedQuestions = rawData.map((q) => {
+        const shuffledOptions = shuffleArray(q.options);
+        return {
+          ...q,
+          displayIndex: globalIndex++,
+          options: shuffledOptions,
+          userAnswer: null
+        };
+      });
+
+      processedQuestions.forEach((q) => {
+        // Tiêu đề phần bài tập
+        if (q.section !== currentSection) {
+          currentSection = q.section;
+          const secTitle = document.createElement('div');
+          secTitle.className = 'section-header';
+          secTitle.innerHTML = `📌 ${currentSection}`;
+          container.appendChild(secTitle);
+
+          // Nếu có bài đọc Ex4 thì hiện bài đọc
+          if (q.passage) {
+            const passBox = document.createElement('div');
+            passBox.className = 'reading-passage';
+            passBox.innerHTML = `<b>📖 BÀI ĐỌC HIỂU (EX4):</b><br>${q.passage}`;
+            container.appendChild(passBox);
+          }
+        }
+
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `card-${q.id}`;
+
+        let optionsHTML = '';
+        q.options.forEach((opt) => {
+          optionsHTML += `
+            <button class="btn-option" id="btn-${q.id}-${opt.label}" onclick="checkAnswer('${q.id}', '${opt.label}')">
+              ${opt.text}
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <span class="q-number">Câu ${q.displayIndex}</span>
+          <div class="q-text">${q.question}</div>
+          <div class="options-grid">${optionsHTML}</div>
+          <div class="explanation-box" id="exp-${q.id}">
+            <div class="explanation-title">💡 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</div>
+            <div>${q.explanation}</div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // Xử lý chọn đáp án tức thì
+    function checkAnswer(qId, selectedLabel) {
+      const q = processedQuestions.find(item => item.id === qId);
+      if (!q || q.userAnswer !== null) return;
+
+      q.userAnswer = selectedLabel;
+      const card = document.getElementById(`card-${qId}`);
+      const expBox = document.getElementById(`exp-${qId}`);
+      const isCorrect = (selectedLabel === q.correct);
+
+      q.options.forEach(opt => {
+        const btn = document.getElementById(`btn-${qId}-${opt.label}`);
+        btn.disabled = true;
+        if (opt.label === q.correct) {
+          btn.classList.add('correct');
+        }
+      });
+
+      if (isCorrect) {
+        playSound('correct');
+        confetti({ particleCount: 35, spread: 60, origin: { y: 0.7 } });
+      } else {
+        playSound('wrong');
+        const wrongBtn = document.getElementById(`btn-${qId}-${selectedLabel}`);
+        if (wrongBtn) wrongBtn.classList.add('wrong');
+        card.classList.add('shake');
+        setTimeout(() => card.classList.remove('shake'), 500);
+      }
+
+      expBox.style.display = 'block';
+    }
+
+    // Nộp bài & Đánh giá
+    function submitQuiz() {
+      let correctCount = 0;
+      let total = processedQuestions.length;
+
+      processedQuestions.forEach(q => {
+        if (q.userAnswer === q.correct) {
+          correctCount++;
+        }
+      });
+
+      const percentage = (correctCount / total) * 100;
+      const scoreDisplay = document.getElementById('scoreDisplay');
+      const feedbackText = document.getElementById('feedbackText');
+
+      scoreDisplay.innerText = `${correctCount} / ${total}`;
+
+      if (percentage < 50) {
+        feedbackText.innerText = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+      } else if (percentage <= 80) {
+        feedbackText.innerText = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+      } else {
+        feedbackText.innerText = "Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha!";
+      }
+
+      document.getElementById('resultModal').style.display = 'flex';
+
+      if (percentage >= 80) {
+        confetti({ particleCount: 120, spread: 100, origin: { y: 0.5 } });
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('resultModal').style.display = 'none';
+    }
+
+    window.onload = initQuiz;
+  </script>
+</body>
+</html>
